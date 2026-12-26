@@ -1,0 +1,19 @@
+{
+  "name": "ultimate-ui-agent-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ultimate UI Engineering Hub — a conflict-free, six-stage agent skill pipeline (design system → visual taste → shadcn build → frontend engineering → Impeccable audit → Playwright live QA).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "qa": "node skills/06-live-browser-qa/scripts/live-qa.mjs",
+    "verify": "bash scripts/verify-hub.sh",
+    "install-local": "bash scripts/install-local.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

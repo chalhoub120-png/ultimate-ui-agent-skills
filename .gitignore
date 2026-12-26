@@ -1,0 +1,21 @@
+# Dependencies (only needed when running npm install in the repo; the installer keeps its own copy)
+node_modules/
+package-lock.json
+
+# Runtime QA output
+.ui-qa/
+.taste-skill/
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local secrets
+.env
+.env.*
