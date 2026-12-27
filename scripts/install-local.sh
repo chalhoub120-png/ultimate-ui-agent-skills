@@ -154,6 +154,16 @@ responsive, accessibility, visual-audit, or browser-QA task, load and follow the
 3) Impeccable audit with skill 05;
 4) Playwright live QA at desktop + mobile with skill 06 before delivery.
 Never start UI code before DESIGN.md exists and never deliver UI before the live QA gate passes.
+
+## Cross-Skill Harmony (mandatory, duplicate-free)
+
+- `principal-software-agency-director` owns the interactive 15-prompt intake, routing, and proof-of-done gates for non-UI engineering work; for UI work it orchestrates around the hub and never overrides hub gates.
+- Security: dedicated Strix skills (e.g. `owasp-top-10-testing`, `penetration-testing-with-strix`, `web-app-penetration-testing`, `api-security-testing`, `fix-security-vulnerabilities-with-strix`) own live exploitation, PoC, and scan execution; director prompt `#05` consumes validated findings, hardens the root cause, then chains Strix re-verification. Never emit duplicate security verdicts.
+- Automation: `using-n8n-skills-official` plus relevant `n8n-*` own n8n implementation; `mastering-langgraph` owns LangGraph implementation; director `#04` owns intake, pipeline, and error/fallback matrix.
+- SDK/auth primitives: `claude-api` and `jwt-decode`/`jwt-encode`/`jwt-validate` own their APIs; never invent flags or hand-roll crypto.
+- Discovery & planning: use `find-skills` to resolve overlapping skills before starting; `planning-with-files` may support multi-step non-UI work.
+- On Hermes: `claude-design` and `popular-web-designs` defer to the hub for end-to-end UI tasks (reference inside Phase 1/2 only if requested); `dogfood` owns non-UI exploratory web QA while hub Phase 4 owns UI live QA and director `#07` owns deterministic test suites; `simplify-code`, `architecture-diagram`, and `spike` support `#03`/`#06`/`#09` without replacing their verification gates.
+- Never load two competing skills for the same decision; chain them with explicit handoffs and a single final verdict.
 {end}"""
 existing = ""
 if os.path.exists(path):
