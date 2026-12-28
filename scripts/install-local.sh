@@ -121,6 +121,9 @@ copy_hub() {
     --exclude='./node_modules' \
     --exclude='./.ui-qa' \
     --exclude='./.taste-skill' \
+    --exclude='./.opencode' \
+    --exclude='./AGENTS.md' \
+    --exclude='./graphify-out' \
     --exclude='__pycache__' \
     --exclude='*.pyc' \
     -cf - . | tar -C "$staging" -xf -

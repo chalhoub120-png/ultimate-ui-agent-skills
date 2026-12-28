@@ -83,7 +83,7 @@ for target in "$AGENTS_TARGET" "$HERMES_TARGET"; do
     fail "install missing: $target/SKILL.md (run scripts/install-local.sh)"
     continue
   fi
-  if diff -qr -x '.git' -x 'node_modules' -x '__pycache__' -x '.ui-qa' "$ROOT_DIR" "$target" >/dev/null 2>&1; then
+  if diff -qr -x '.git' -x 'node_modules' -x '__pycache__' -x '.ui-qa' -x '.opencode' -x 'AGENTS.md' -x 'graphify-out' "$ROOT_DIR" "$target" >/dev/null 2>&1; then
     pass "in sync: $target"
   else
     fail "out of sync with repo: $target (rerun scripts/install-local.sh)"

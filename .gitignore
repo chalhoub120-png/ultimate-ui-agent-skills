@@ -9,6 +9,11 @@ package-lock.json
 __pycache__/
 *.pyc
 
+# Project-local Graphify wiring & generated knowledge graph
+.opencode/
+AGENTS.md
+graphify-out/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
