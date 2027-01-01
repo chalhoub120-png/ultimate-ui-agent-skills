@@ -166,6 +166,7 @@ Never start UI code before DESIGN.md exists and never deliver UI before the live
 - SDK/auth primitives: `claude-api` and `jwt-decode`/`jwt-encode`/`jwt-validate` own their APIs; never invent flags or hand-roll crypto.
 - Discovery & planning: use `find-skills` to resolve overlapping skills before starting; `planning-with-files` may support multi-step non-UI work.
 - On Hermes: `claude-design` and `popular-web-designs` defer to the hub for end-to-end UI tasks (reference inside Phase 1/2 only if requested); `dogfood` owns non-UI exploratory web QA while hub Phase 4 owns UI live QA and director `#07` owns deterministic test suites; `simplify-code`, `architecture-diagram`, and `spike` support `#03`/`#06`/`#09` without replacing their verification gates.
+- UI hub ownership: `ui-ux-pro-max` exists only as stage 01 inside `ultimate-ui-engineering-hub`; never install or load a standalone copy. Optional `frontend-design` is a subordinate Phase 1 checklist under stage 02 (`design-taste-frontend`) and `webapp-testing` is a subordinate Phase 4 functional-flow helper under stage 06 (`live-browser-qa`); neither may replace a hub stage, override `DESIGN.md`, or issue a competing verdict.
 - Never load two competing skills for the same decision; chain them with explicit handoffs and a single final verdict.
 {end}"""
 existing = ""

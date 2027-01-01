@@ -6,7 +6,7 @@ hub).
 
 | # | Folder | Upstream repository | Path in upstream | Commit | License |
 |---|---|---|---|---|---|
-| 01 | `skills/01-architect-system/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `.claude/skills/ui-ux-pro-max/` | `990fab94e83bd0d1d1e7815bbfd1a0599dca398b` (2026-12-26) | MIT — `licenses/ui-ux-pro-max-skill.LICENSE` |
+| 01 | `skills/01-architect-system/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `.claude/skills/ui-ux-pro-max/` | `5e1febc244421e894ae354f2e8876978fda73977` (2027-01-02) | MIT — `licenses/ui-ux-pro-max-skill.LICENSE` |
 | 02 | `skills/02-visual-taste/` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `skills/taste-skill/` (frontmatter name: `design-taste-frontend`) | `033b4aa63209158a6a8dd90c8a20bc2e782efbca` (2026-12-26) | MIT — `licenses/taste-skill.LICENSE` |
 | 03 | `skills/03-component-factory/` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | `skills/shadcn/` | `7d685c2bd1f478c9227ccf762c5724d98d15bbcd` (2026-12-25) | MIT — `licenses/shadcn-ui.LICENSE.md` |
 | 04 | `skills/04-perf-engineering/` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `skills/frontend-ui-engineering/` | `702dac3bb2282d8c88c003acb15070e21331cd08` (2026-12-22) | MIT — `licenses/addyosmani-agent-skills.LICENSE` |
@@ -30,8 +30,9 @@ hub).
 - The MIT license for the hub's original files (`SKILL.md`, `README.md`, `scripts/`,
   `skills/06-live-browser-qa/SKILL.md`, `skills/06-live-browser-qa/scripts/live-qa.mjs`) is in
   `LICENSE`.
-- Upstream repos are checked on 2026-12-26. To refresh a vendored skill, re-clone the pinned
-  upstream path and update this table with the new commit hash.
+- Upstream repos were checked on 2026-12-26; stage 01 was refreshed to upstream
+  `5e1febc244421e894ae354f2e8876978fda73977` on 2027-01-02. To refresh a vendored skill,
+  re-clone the pinned upstream path and update this table with the new commit hash.
 
 ## Local install layout
 
@@ -46,4 +47,4 @@ It intentionally does **not** duplicate the hub under `~/.config/opencode/skills
 OpenCode scans both `~/.agents/skills` and `~/.config/opencode/skills`; installing in both would
 register every skill twice. Legacy standalone copies that collide with the hub's six skills
 (for example an older `~/.config/opencode/skills/ui-ux-pro-max`) are moved to
-`~/.config/opencode/backups/` outside the scanned skill root.
+`~/.local/state/ultimate-ui-hub/backups/<timestamp>/` outside the scanned skill roots.

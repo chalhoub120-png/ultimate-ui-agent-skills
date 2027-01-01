@@ -82,6 +82,11 @@ def main():
         "claude-design",
         "popular-web-designs",
         "dogfood",
+        "ui-ux-pro-max",
+        "frontend-design",
+        "webapp-testing",
+        "standalone copy",
+        "subordinate",
     ]
     for label, text in (("AGENTS.md", agents), ("SOUL.md", soul)):
         missing = [r for r in required if r not in text]

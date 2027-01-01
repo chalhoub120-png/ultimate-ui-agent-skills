@@ -36,6 +36,19 @@ Skip only for pure backend/API/database/infra work with zero UI impact.
 | 05 | `skills/05-strict-auditor/` | `impeccable` | Strict audit/critique/polish: finds and removes visual, UX, a11y, and performance defects | `SKILL.md` + `scripts/impeccable` |
 | 06 | `skills/06-live-browser-qa/` | `playwright` (live QA skill) | Live browser verification at desktop + mobile sizes: screenshots, console, overflow, overlap | `SKILL.md` + `scripts/live-qa.mjs` |
 
+### Supporting skills (optional, not hub-owned)
+
+These skills may exist once per agent in its normal skill root, but they are **subordinate** to
+the hub and never replace a numbered stage:
+
+| Skill | Role inside the hub | Authority boundary |
+|---|---|---|
+| `frontend-design` (Anthropic) | Supporting design-principles / anti-template checklist consulted during Phase 1 step 2 | Stage 02 (`design-taste-frontend`) owns final art direction; `DESIGN.md` records the final decision |
+| `webapp-testing` (Anthropic) | Optional Playwright helper for scripting functional flows during Phase 4 debugging | Stage 06 (`live-browser-qa`) is the sole UI-delivery QA gate and pass/fail verdict |
+
+If either supporting skill is absent, the hub still works normally; never install a second copy
+of a hub-vendored stage to compensate.
+
 Resolve `<hub>` to this skill's installed directory (the folder containing this `SKILL.md`), for
 example `"$HOME/.agents/skills/ultimate-ui-engineering-hub"` on this machine. Resolve
 `<project-root>` to the user's app repository root; all design artifacts and reports go there,
@@ -69,6 +82,10 @@ UI code.**
    rules, and anti-slop constraints to the brief. Use its scripts (`style.mjs`, `look.mjs`) when
    generating new layouts. Taste refines the identity; it must not silently contradict the
    generated system — every final decision is recorded in `DESIGN.md`.
+   If the optional `frontend-design` skill is installed, consult its design-principles and
+   anti-template checklist as supporting input only: stage 02 owns the final art direction,
+   `DESIGN.md` wins every remaining conflict, and `frontend-design` must never run as a separate
+   parallel design pipeline or replace this phase.
 3. Synthesize and write **`<project-root>/DESIGN.md`** (not just a raw MASTER dump) containing at
    minimum:
    - **Brand & visual identity**: concept, mood, art direction, imagery/iconography rules.
@@ -151,6 +168,9 @@ before delivery.**
 4. Visually inspect both full-page screenshots (`.ui-qa/desktop-*.png` and
    `.ui-qa/mobile-*.png`) for overlap, clipping, spacing, hierarchy, and RTL/LTR defects the
    automated checks cannot see. Repeat the audit/QA loop until clean.
+   If the optional `webapp-testing` skill is installed, it may only be used as a functional-flow
+   debugging helper inside this phase; its output never substitutes for the `live-qa.mjs` report
+   or the stage 06 pass/fail gate.
 5. Only then deliver. Report: `DESIGN.md` path, build checks run, audit result, QA command,
    viewports tested, pass/fail status, screenshot paths, and any intentional exceptions.
 
@@ -186,13 +206,20 @@ whenever guidance seems to collide:
    - 05 audits and fixes defects only; it never redesigns, changes scope, or invents branding.
      If audit proves the concept is wrong, return to Phase 1 and update `DESIGN.md`.
    - 06 verifies only; it never authors design or fixes code by itself.
+   - Optional supporting skills stay subordinate: `frontend-design` contributes a design-principles
+     / anti-template checklist to Phase 1 step 2 under stage 02's ownership; `webapp-testing` is a
+     functional-flow debugging helper only inside Phase 4 under stage 06's exclusive gate. Neither
+     may declare a phase complete, override `DESIGN.md`, or produce a competing verdict.
 5. **Load lazily, per phase.** Read only the phase skill needed now (plus files it explicitly
    links). Do not preload all six `SKILL.md` bodies into context.
 6. **One canonical copy per skill per agent.** Each sub-skill exists only inside this hub
    (`skills/01-…` … `skills/06-…`). Do not install a second standalone copy of `ui-ux-pro-max`,
-   `design-taste-frontend`, `shadcn`, `frontend-ui-engineering`, or `impeccable` into the same
-   agent's skill root. `scripts/install-local.sh` removes legacy duplicates into a backup folder
-   outside scanned skill roots; `scripts/verify-hub.sh` fails if duplicates are detected.
+   `design-taste-frontend`, `shadcn`, `frontend-ui-engineering`, `impeccable`, or
+   `live-browser-qa` into the same agent's skill root. Optional supporting skills (`frontend-design`,
+   `webapp-testing`) may exist once per agent in its normal skill root, but they are subordinate
+   references only and must never be duplicated inside the hub or loaded as competing authorities.
+   `scripts/install-local.sh` removes legacy duplicates into a backup folder outside scanned skill
+   roots; `scripts/verify-hub.sh` fails if duplicates are detected.
 7. **Upstream files stay intact.** Do not edit upstream `SKILL.md` files to resolve conflicts;
    this root `SKILL.md` and `<project-root>/DESIGN.md` are the integration layer. Upstream
    licenses and commit pins live in `ATTRIBUTION.md` and `licenses/`.
